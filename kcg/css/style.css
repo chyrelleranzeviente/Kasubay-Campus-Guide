@@ -734,3 +734,287 @@ html, body {
         height: 65px;
     }
 }
+
+/* KASUBAY WELCOME SCREEN
+ */
+
+.welcome-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+}
+
+.welcome-content {
+    width: 100%;
+    max-width: 300px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.welcome-mascot {
+    display: block;
+
+    width: 190px;
+    height: 245px;
+    max-width: none;
+
+    object-fit: cover;
+    object-position: center 60%;
+
+    margin-bottom: 0;
+
+    pointer-events: none;
+}
+
+.welcome-panel {
+    width: 100%;
+    padding: 14px 28px 10px;
+
+    background: #e83939;
+    text-align: center;
+}
+
+.welcome-panel h2 {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+
+    margin-bottom: 12px;
+}
+
+.welcome-panel button {
+    width: 100%;
+    min-height: 42px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: white;
+    color: #171717;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.welcome-panel button:hover {
+    background: #eeeeee;
+}
+
+.welcome-panel button:active {
+    transform: scale(0.98);
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 600px) {
+
+    .welcome-content {
+        max-width: 280px;
+    }
+
+    .welcome-mascot {
+        width: 190px;
+        height: 245px;
+}
+
+    .welcome-panel {
+        padding: 13px 28px 10px;
+    }
+
+}
+
+/* =============================================
+   CAMPUS NAVIGATION NOTICE
+============================================= */
+
+.mascot-container {
+    position: absolute;
+
+    left: auto;
+    right: 80px;
+    bottom: 105px;
+
+    transform: none;
+
+    display: flex;
+    align-items: flex-end;
+
+    z-index: 900;
+    pointer-events: auto;
+}
+
+.mascot-placeholder {
+    display: none;
+}
+
+.mascot-tooltip {
+    width: 210px;
+    max-width: calc(100vw - 40px);
+
+    margin: 0;
+    padding: 14px 16px;
+
+    background: #e83939;
+    color: white;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.5;
+
+    text-align: left;
+
+    box-shadow: 0 3px 12px #00000035;
+
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.mascot-tooltip strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.mascot-tooltip span {
+    display: block;
+    font-weight: normal;
+}
+
+@media (max-width: 600px) {
+
+    .mascot-container {
+        right: 70px;
+        bottom: 105px;
+    }
+
+    .mascot-tooltip {
+        width: 195px;
+        padding: 12px 14px;
+    }
+
+}
+
+/* 
+   LARGER MAP ZOOM CONTROLS SO YOU WONT MISS IT
+ */
+
+.leaflet-control-zoom a {
+    width: 44px !important;
+    height: 44px !important;
+    line-height: 44px !important;
+
+    font-size: 28px !important;
+    font-weight: bold !important;
+}
+
+/* Mobile sizing */
+@media (max-width: 600px) {
+    .leaflet-control-zoom a {
+        width: 50px !important;
+        height: 50px !important;
+        line-height: 50px !important;
+
+        font-size: 32px !important;
+    }
+}
+
+
+/* Move zoom controls upward to make room */
+.leaflet-bottom.leaflet-right .leaflet-control-zoom {
+    margin-bottom: 95px !important;
+}
+
+/* Position current location button below zoom */
+.locate-button {
+    bottom: 14px !important;
+    right: 2px !important;
+    z-index: 1001 !important;
+}
+
+/*
+   CURRENT LOCATION INSTRUCTION POPUP
+ */
+
+.mascot-container.current-location-tip {
+    bottom: 42px !important;
+    right: 95px !important;
+}
+
+.current-location-tip .mascot-tooltip {
+    position: relative;
+}
+
+/* Pointer aimed toward the location button */
+.current-location-tip .mascot-tooltip::after {
+    content: "";
+
+    position: absolute;
+    right: -13px;
+    bottom: 12px;
+
+    width: 0;
+    height: 0;
+
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 13px solid #e83939;
+}
+
+@media (max-width: 600px) {
+    .mascot-container.current-location-tip {
+        bottom: 42px !important;
+        right: 95px !important;
+    }
+}
+
+.route-button {
+    position: absolute;
+    bottom: 207px;
+    right: 10px;
+
+    width: 50px;
+    height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    padding: 0;
+    cursor: pointer;
+    z-index: 1001;
+
+    box-shadow: none;
+}
+
+.route-button img {
+    width: 60px;
+    height:55px;
+    object-fit: contain;
+    display: block;
+}
+
+.route-button:active {
+    transform: scale(0.92);
+}
