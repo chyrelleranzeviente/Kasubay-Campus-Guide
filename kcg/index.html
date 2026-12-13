@@ -12,6 +12,29 @@
 
 <body>
 
+    <!-- WELCOME SCREEN -->
+    <div class="welcome-overlay" id="welcomeOverlay">
+
+        <div class="welcome-content">
+
+            <img
+                src="assets/pics/kasubay-mascot.png.png"
+                alt="KasUbAy Mascot"
+                class="welcome-mascot"
+            >
+
+            <div class="welcome-panel">
+                <h2>WELCOME!</h2>
+
+                <button type="button" id="startNavigating">
+                    START NAVIGATING
+                </button>
+            </div>
+
+        </div>
+
+    </div>   
+
     <!-- HEADER -->
     <header class="navbar">
         <button class="header-button" id="searchToggle" aria-label="Search locations">
@@ -101,11 +124,11 @@
         </section>
 
 
-        <!-- MASCOT -->
-        <div class="mascot-container" id="mascotContainer">
-            <div class="mascot-placeholder">UA</div>
+        <!-- CAMPUS NAVIGATION NOTICE -->
+        <div class="mascot-container hidden" id="mascotContainer">
             <div class="mascot-tooltip">
-                Tap a marker to explore campus locations!
+                 <strong>CAMPUS NAVIGATION</strong>
+                 <span>Select a location marker to view its details and information.</span>
             </div>
         </div>
 
@@ -113,6 +136,10 @@
         <!-- CURRENT LOCATION BUTTON -->
         <button class="locate-button" id="locateButton" aria-label="Identify current location">
             <span class="locate-circle"></span>
+        </button>
+
+        <button class="route-button" id="routeButton" aria-label="Show campus routes">
+            <img src="assets/pics/distance.png" alt="">
         </button>
 
 
@@ -199,6 +226,76 @@
     <script src="js/locations.js"></script>
     <script src="js/map.js"></script>
     <script src="js/app.js"></script>
+
+    <script src="js/locations.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+    const welcomeOverlay = document.getElementById("welcomeOverlay");
+    const startNavigating = document.getElementById("startNavigating");
+    const mascotContainer = document.getElementById("mascotContainer");
+
+    // Dismiss welcome screen and reveal navigation notice
+    function closeWelcomeScreen(event) {
+        if (event) {
+            event.stopPropagation();
+        }
+
+        welcomeOverlay.classList.add("hidden");
+        mascotContainer.classList.remove("hidden");
+    }
+
+    // Start Navigating button
+    startNavigating.addEventListener("click", function(event) {
+        closeWelcomeScreen(event);
+    });
+
+    // Clicking outside the welcome content
+    welcomeOverlay.addEventListener("click", function(event) {
+        if (event.target === welcomeOverlay) {
+            closeWelcomeScreen(event);
+        }
+    });
+
+    // =============================================
+// SEQUENTIAL NAVIGATION INSTRUCTIONS
+// =============================================
+
+let instructionStage = 1;
+
+document.addEventListener("click", function() {
+
+    // First click: show current-location instructions
+    if (
+        instructionStage === 1 &&
+        !mascotContainer.classList.contains("hidden")
+    ) {
+
+        mascotContainer.querySelector(".mascot-tooltip").innerHTML = `
+            <strong>CURRENT LOCATION</strong>
+            <span>Tap the red location button to return to your last QR-scanned location.</span>
+        `;
+
+        mascotContainer.classList.add("current-location-tip");
+
+        instructionStage = 2;
+        return;
+    }
+
+    // Second click: dismiss the instructions
+    if (instructionStage === 2) {
+
+        mascotContainer.classList.add("hidden");
+
+        instructionStage = 3;
+    }
+
+});
+
+</script>
+
+</body>
 
 </body>
 </html>
